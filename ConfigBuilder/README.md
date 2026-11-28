@@ -9,7 +9,7 @@ Use three Junos instances with support for OSPF SR-MPLS, TI-LFA and MPLS L3VPN. 
 | R2–R3 | R2 `ge-0/0/2.0` | R3 `ge-0/0/2.0` | `192.0.2.8/31` |
 | ISP A | R1 `ge-0/0/3.0` | Simulated transit AS 64530 | `192.0.2.2/31` |
 | ISP B | R2 `ge-0/0/3.0` | Simulated transit AS 64531 | `192.0.2.0/31` |
-| Data centres | Each PE `ge-0/0/0.1` | Its site router, VLAN 1 | See `inventory/CORE/host_vars/` |
+| Data centres | Each PE `ge-0/0/0.1` | Its site router, VLAN 1 | See `host_vars/` |
 
 Configure the two upstream peers to advertise IPv4 and IPv6 defaults. Configure the data-centre routers as eBGP peers on VLAN 1 using the peer addresses and ASNs in the inventory. The R3 site router must be able to forward traffic to the two example service prefixes. The service routes illustrate advertisement and failover. Host and NAT configuration are outside this lab.
 
@@ -25,6 +25,8 @@ ansible-playbook -i inventory/CORE/hosts.core.yml generate.yml
 ```
 
 The three configurations appear under `build/`. Rendering requires no router access.
+
+To discover the routers and read configuration variables from NetBox, use the [NetBox inventory demo](../netbox/README.md).
 
 ## Check and deploy
 

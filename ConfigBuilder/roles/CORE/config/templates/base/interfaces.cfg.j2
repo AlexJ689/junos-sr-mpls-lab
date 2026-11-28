@@ -1,7 +1,11 @@
 interfaces {
 {% for link in datacenter_links %}
+{% set description = 'Data centre link' %}
+{% if interfaces is defined %}
+{% set description = (interfaces | selectattr('name', 'equalto', link.name) | first).description %}
+{% endif %}
     replace: {{ link.name }} {
-        description "Data centre link";
+        description {{ description | to_json }};
         vlan-tagging;
         unit {{ link.vlan_id }} {
             vlan-id {{ link.vlan_id }};

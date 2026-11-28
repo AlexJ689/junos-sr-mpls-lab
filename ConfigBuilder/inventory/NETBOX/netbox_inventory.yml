@@ -1,0 +1,22 @@
+---
+plugin: netbox.netbox.nb_inventory
+api_endpoint: http://127.0.0.1:8000
+token:
+  type: Bearer
+  value: "{{ lookup('ansible.builtin.env', 'NETBOX_TOKEN') }}"
+interfaces: true
+plurals: false
+strict: true
+
+rename_variables:
+  - pattern: '^(serial|tags)$'
+    repl: 'netbox_\1'
+
+query_filters:
+  - tag: sr-mpls-lab-core
+
+groups:
+  core: "true"
+
+compose:
+  management_ipv4: primary_ip4.address.split('/')[0]

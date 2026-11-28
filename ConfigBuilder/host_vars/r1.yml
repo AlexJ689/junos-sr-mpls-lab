@@ -1,0 +1,26 @@
+---
+loopback_ipv4: 172.16.0.1
+sid_node: 1
+core_neighbors:
+  - 172.16.0.2
+  - 172.16.0.3
+core_links:
+  - name: ge-0/0/1
+    address: 192.0.2.6/31
+  - name: ge-0/0/2
+    address: 192.0.2.4/31
+datacenter_links:
+  - name: ge-0/0/0
+    address: 198.51.100.129/25
+    neighbor: 198.51.100.130
+    ipv6_address: 2001:db8:1::1/64
+    ipv6_neighbor: 2001:db8:1::2
+    vlan_id: 1
+    peer_as: 64521
+isp_links:
+  - name: ge-0/0/3
+    address: 192.0.2.2/31
+    neighbor: 192.0.2.3
+    ipv6_address: 2001:db8:100::2/127
+    ipv6_neighbor: 2001:db8:100::3
+    peer_as: 64530

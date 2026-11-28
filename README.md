@@ -17,3 +17,12 @@ R1 and R2 accept only default routes from their simulated ISPs. They advertise o
 Ansible reads the inventory and renders one Junos configuration per router. The same templates build the interfaces, OSPF, MP-BGP and the VRF on all three routers. Per-router YAML supplies addresses, peers and SID indexes. Rendering runs locally. Deployment uses NETCONF with a preconfigured SSH key and previews and discards the candidate by default.
 
 The [lab guide](ConfigBuilder/README.md) includes the interface map, setup commands and a checklist for testing both failure cases. The configs were rendered locally for all three routers. Device-side validation and forwarding behaviour still need to be verified on a running Junos lab.
+
+## Using NetBox as Ansible inventory
+
+The [NetBox demo](netbox/README.md) runs locally in Docker Compose. Ansible discovers the three routers and reads their management IPs and interface descriptions from NetBox. After I edited the description of `ge-0/0/0` on R1 in NetBox, the next render produced this diff.
+
+```diff
+-        description "Data centre link";
++        description "R1 data-centre handoff";
+```
