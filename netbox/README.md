@@ -30,10 +30,13 @@ cd ConfigBuilder
 python -m pip install pytz
 ansible-galaxy collection install -r ../netbox/requirements.yml
 export NETBOX_TOKEN="$(cat ../netbox/.inventory-token)"
+export ANSIBLE_INVENTORY_ANY_UNPARSED_IS_FAILED=true
 ansible-inventory -i inventory/NETBOX/netbox_inventory.yml --playbook-dir . --graph
 ansible-playbook -i inventory/NETBOX/netbox_inventory.yml generate.yml
 cp build/r1.conf build/r1.before.conf
 ```
+
+The inventory graph should list `r1`, `r2`, and `r3` under `core`.
 
 In NetBox, open **Devices → r1 → Interfaces → ge-0/0/0** and edit its description to `R1 data-centre handoff` or another new value. Render again and compare the files.
 

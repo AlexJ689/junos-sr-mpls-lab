@@ -19,4 +19,5 @@ groups:
   core: "true"
 
 compose:
+  ansible_host: primary_ip4.address.split('/')[0]
   management_ipv4: primary_ip4.address.split('/')[0]
