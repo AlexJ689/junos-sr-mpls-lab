@@ -1,0 +1,71 @@
+routing-instances {
+    replace: LAB-INTERNET {
+        instance-type vrf;
+        route-distinguisher {{ loopback_ipv4 }}:1;
+        vrf-target {{ vpn_route_target }};
+        vrf-table-label;
+{% for link in datacenter_links %}
+        interface {{ link.name }}.{{ link.vlan_id }};
+{% endfor %}
+{% for link in isp_links | default([]) %}
+        interface {{ link.name }}.0;
+{% endfor %}
+{% if service_next_hop is defined %}
+        routing-options {
+            static {
+{% for prefix in service_prefixes %}
+                route {{ prefix }} next-hop {{ service_next_hop }};
+{% endfor %}
+            }
+        }
+{% endif %}
+        protocols {
+            bgp {
+{% for link in datacenter_links %}
+                group DC-{{ loop.index }}-V4 {
+                    type external;
+                    local-address {{ link.address.split('/')[0] }};
+                    peer-as {{ link.peer_as }};
+                    family inet {
+                        unicast;
+                    }
+                    neighbor {{ link.neighbor }};
+                }
+                group DC-{{ loop.index }}-V6 {
+                    type external;
+                    local-address {{ link.ipv6_address.split('/')[0] }};
+                    peer-as {{ link.peer_as }};
+                    family inet6 {
+                        unicast;
+                    }
+                    neighbor {{ link.ipv6_neighbor }};
+                }
+{% endfor %}
+{% for link in isp_links | default([]) %}
+                group ISP-{{ loop.index }}-V4 {
+                    type external;
+                    local-address {{ link.address.split('/')[0] }};
+                    peer-as {{ link.peer_as }};
+                    family inet {
+                        unicast;
+                    }
+                    import LAB-ISP-IMPORT;
+                    export LAB-ISP-EXPORT;
+                    neighbor {{ link.neighbor }};
+                }
+                group ISP-{{ loop.index }}-V6 {
+                    type external;
+                    local-address {{ link.ipv6_address.split('/')[0] }};
+                    peer-as {{ link.peer_as }};
+                    family inet6 {
+                        unicast;
+                    }
+                    import LAB-ISP-IMPORT;
+                    export LAB-ISP-EXPORT;
+                    neighbor {{ link.ipv6_neighbor }};
+                }
+{% endfor %}
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+---
+core_asn: 64520
+vpn_route_target: "target:64520:1"
+srgb_start_label: 600000
+srgb_index_range: 65535
+management_gateway: 10.255.0.1
+management_prefix_length: 24
+ansible_host: "{{ management_ipv4 }}"
+ansible_port: 830
+lab_build_dir: "{{ playbook_dir }}/build"
+service_prefixes:
+  - 203.0.113.24/32
+  - 203.0.113.128/29

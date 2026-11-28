@@ -1,0 +1,13 @@
+{% include './system.cfg.j2' %}
+
+{% include './interfaces.cfg.j2' %}
+
+{% include './routing_options.cfg.j2' %}
+
+{% include './protocols.cfg.j2' %}
+
+{% if isp_links | default([]) %}
+{% include './policy_options.cfg.j2' %}
+
+{% endif %}
+{% include './routing_instances.cfg.j2' %}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830" role="img" aria-labelledby="title description">
+  <title id="title">Three-router Junos SR-MPLS lab</title>
+  <desc id="description">R1, R2 and R3 form an OSPF area 0 triangle using SR-MPLS, BFD and TI-LFA. R1 and R2 connect to separate simulated ISPs. Each router connects to a data centre over an 802.1Q trunk. R3 reaches the example IPv4 DNS and HTTP prefixes through Data centre 3.</desc>
+  <defs>
+    <style>
+      text { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+      .title { fill: #14243a; font-size: 36px; font-weight: 700; }
+      .subtitle { fill: #41546c; font-size: 19px; }
+      .name { fill: #14243a; font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .router-name { fill: #14243a; font-size: 28px; font-weight: 700; text-anchor: middle; }
+      .detail { fill: #41546c; font-size: 16px; text-anchor: middle; }
+      .label { fill: #174b79; font-size: 16px; font-weight: 700; text-anchor: middle; }
+      .core-line { stroke: #25659d; stroke-width: 4; fill: none; }
+      .trunk-line { stroke: #52637a; stroke-width: 3; fill: none; }
+      .upstream-line { stroke: #7045a3; stroke-width: 3; stroke-dasharray: 7 6; fill: none; }
+      .legend { fill: #41546c; font-size: 16px; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="830" fill="#f7f9fc"/>
+  <text class="title" x="48" y="63">Three-router Junos SR-MPLS lab</text>
+  <text class="subtitle" x="49" y="95">OSPF area 0 underlay · MP-BGP L3VPN overlay</text>
+
+  <path class="upstream-line" d="M360 204V287 M840 204V287"/>
+  <path class="trunk-line" d="M245 331H151V407 M955 331H1049V407 M600 617V677"/>
+  <path class="core-line" d="M475 331H725 M360 375L539 529 M840 375L661 529"/>
+
+  <rect x="235" y="132" width="250" height="72" rx="14" fill="#f2edfa" stroke="#c9b9e2"/>
+  <rect x="715" y="132" width="250" height="72" rx="14" fill="#f2edfa" stroke="#c9b9e2"/>
+  <text class="name" x="360" y="163">Simulated ISP A</text>
+  <text class="detail" x="360" y="188">AS 64530</text>
+  <text class="name" x="840" y="163">Simulated ISP B</text>
+  <text class="detail" x="840" y="188">AS 64531</text>
+  <text class="detail" x="447" y="253">Dual-stack eBGP</text>
+  <text class="detail" x="927" y="253">Dual-stack eBGP</text>
+
+  <rect x="245" y="287" width="230" height="88" rx="14" fill="#e6f1fc" stroke="#8bb6df" stroke-width="2"/>
+  <rect x="725" y="287" width="230" height="88" rx="14" fill="#e6f1fc" stroke="#8bb6df" stroke-width="2"/>
+  <rect x="485" y="529" width="230" height="88" rx="14" fill="#e6f1fc" stroke="#8bb6df" stroke-width="2"/>
+  <text class="router-name" x="360" y="322">R1</text>
+  <text class="detail" x="360" y="350">172.16.0.1 · SID index 1</text>
+  <text class="router-name" x="840" y="322">R2</text>
+  <text class="detail" x="840" y="350">172.16.0.2 · SID index 2</text>
+  <text class="router-name" x="600" y="564">R3</text>
+  <text class="detail" x="600" y="592">172.16.0.3 · SID index 3</text>
+
+  <text class="label" x="600" y="313">192.0.2.4/31</text>
+  <text class="label" x="393" y="462">192.0.2.6/31</text>
+  <text class="label" x="807" y="462">192.0.2.8/31</text>
+  <text class="label" x="600" y="407">CORE AS 64520</text>
+  <text class="detail" x="600" y="433">SR-MPLS · BFD · TI-LFA</text>
+  <text class="detail" x="600" y="460">LAB-INTERNET VRF</text>
+
+  <rect x="45" y="407" width="212" height="70" rx="14" fill="#ffffff" stroke="#bdc9d8"/>
+  <rect x="943" y="407" width="212" height="70" rx="14" fill="#ffffff" stroke="#bdc9d8"/>
+  <rect x="425" y="677" width="350" height="86" rx="14" fill="#ffffff" stroke="#bdc9d8"/>
+  <text class="name" x="151" y="436">Data centre 1</text>
+  <text class="detail" x="151" y="462">AS 64521 · VLAN 1</text>
+  <text class="name" x="1049" y="436">Data centre 2</text>
+  <text class="detail" x="1049" y="462">AS 64522 · VLAN 1</text>
+  <text class="name" x="600" y="706">Data centre 3</text>
+  <text class="detail" x="600" y="731">AS 64523 · VLAN 1</text>
+  <text class="detail" x="600" y="751">DNS 203.0.113.24 · HTTP 203.0.113.128/29</text>
+
+  <path class="core-line" d="M48 796h35"/>
+  <text class="legend" x="94" y="802">OSPF / MPLS core link</text>
+  <path class="upstream-line" d="M361 796h35"/>
+  <text class="legend" x="407" y="802">Simulated ISP uplink</text>
+  <path class="trunk-line" d="M675 796h35"/>
+  <text class="legend" x="721" y="802">802.1Q data-centre trunk</text>
+</svg>

@@ -1,0 +1,5 @@
+.DS_Store
+.venv/
+ansible_collections/
+ConfigBuilder/build/
+*.retry

@@ -1,0 +1,27 @@
+policy-options {
+    replace: policy-statement LAB-ISP-IMPORT {
+        term DEFAULTS {
+            from {
+                route-filter 0.0.0.0/0 exact;
+                route-filter ::/0 exact;
+            }
+            then accept;
+        }
+        term REJECT-REST {
+            then reject;
+        }
+    }
+    replace: policy-statement LAB-ISP-EXPORT {
+        term SERVICES {
+            from {
+{% for prefix in service_prefixes %}
+                route-filter {{ prefix }} exact;
+{% endfor %}
+            }
+            then accept;
+        }
+        term REJECT-REST {
+            then reject;
+        }
+    }
+}

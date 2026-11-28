@@ -1,0 +1,13 @@
+---
+- name: Create the local build folder
+  ansible.builtin.file:
+    path: "{{ lab_build_dir }}"
+    state: directory
+    mode: '0700'
+  run_once: true
+
+- name: Render the Junos configuration
+  ansible.builtin.template:
+    src: base/base.cfg.j2
+    dest: "{{ lab_build_dir }}/{{ inventory_hostname }}.conf"
+    mode: '0600'

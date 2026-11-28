@@ -1,0 +1,7 @@
+routing-options {
+    router-id {{ loopback_ipv4 }};
+    autonomous-system {{ core_asn }};
+    static {
+        route 0.0.0.0/0 next-hop {{ management_gateway }};
+    }
+}

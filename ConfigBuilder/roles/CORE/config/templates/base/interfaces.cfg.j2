@@ -1,0 +1,55 @@
+interfaces {
+{% for link in datacenter_links %}
+    replace: {{ link.name }} {
+        description "Data centre link";
+        vlan-tagging;
+        unit {{ link.vlan_id }} {
+            vlan-id {{ link.vlan_id }};
+            family inet {
+                address {{ link.address }};
+            }
+            family inet6 {
+                address {{ link.ipv6_address }};
+            }
+        }
+    }
+{% endfor %}
+{% for link in core_links %}
+    replace: {{ link.name }} {
+        description "Core link";
+        unit 0 {
+            family inet {
+                address {{ link.address }};
+            }
+            family mpls;
+        }
+    }
+{% endfor %}
+{% for link in isp_links | default([]) %}
+    replace: {{ link.name }} {
+        description "Simulated ISP link";
+        unit 0 {
+            family inet {
+                address {{ link.address }};
+            }
+            family inet6 {
+                address {{ link.ipv6_address }};
+            }
+        }
+    }
+{% endfor %}
+    fxp0 {
+        unit 0 {
+            family inet {
+                address {{ management_ipv4 }}/{{ management_prefix_length }};
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address {{ loopback_ipv4 }}/32;
+            }
+        }
+    }
+}

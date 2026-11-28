@@ -1,0 +1,32 @@
+---
+- name: Generate configurations on the controller
+  ansible.builtin.import_playbook: generate.yml
+
+- name: Preview or deploy Junos configuration over NETCONF
+  hosts: core
+  gather_facts: false
+  connection: ansible.netcommon.netconf
+
+  vars:
+    ansible_network_os: juniper.device.junos
+    ansible_user: "{{ lab_ssh_user }}"
+    ansible_netconf_host_key_checking: true
+    lab_commit: false
+    lab_confirm_minutes: 5
+
+  tasks:
+    - name: Require a non-root SSH account
+      ansible.builtin.assert:
+        that:
+          - lab_ssh_user | default('') | trim | length > 0
+          - lab_ssh_user | default('') | trim != 'root'
+        fail_msg: Set lab_ssh_user to the SSH key-enabled lab account.
+
+    - name: Load and preview candidate or request a confirmed commit
+      juniper.device.junos_config:
+        src: "{{ lab_build_dir }}/{{ inventory_hostname }}.conf"
+        src_format: text
+        update: replace
+        confirm: "{{ lab_confirm_minutes }}"
+      check_mode: "{{ ansible_check_mode or not (lab_commit | bool) }}"
+      diff: false

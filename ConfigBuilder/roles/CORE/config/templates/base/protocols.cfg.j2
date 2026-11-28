@@ -1,0 +1,57 @@
+protocols {
+    bgp {
+        replace: group CORE-PEERS {
+            type internal;
+            local-address {{ loopback_ipv4 }};
+            family inet-vpn {
+                unicast;
+            }
+            family inet6-vpn {
+                unicast;
+            }
+{% for neighbor in core_neighbors %}
+            neighbor {{ neighbor }};
+{% endfor %}
+        }
+    }
+    replace: mpls {
+        ipv6-tunneling;
+{% for link in core_links %}
+        interface {{ link.name }}.0;
+{% endfor %}
+    }
+    replace: ospf {
+        backup-spf-options {
+            use-post-convergence-lfa {
+                maximum-labels 5;
+            }
+            use-source-packet-routing;
+        }
+        traffic-engineering;
+        source-packet-routing {
+            node-segment ipv4-index {{ sid_node }};
+            srgb start-label {{ srgb_start_label }} index-range {{ srgb_index_range }};
+        }
+        area 0.0.0.0 {
+{% for link in core_links %}
+            interface {{ link.name }}.0 {
+                interface-type p2p;
+                bfd-liveness-detection {
+                    minimum-interval 300;
+                    multiplier 3;
+                    full-neighbors-only;
+                }
+                post-convergence-lfa;
+                ipv4-adjacency-segment {
+                    protected dynamic;
+                    unprotected dynamic;
+                }
+            }
+{% endfor %}
+            interface lo0.0 {
+                passive;
+            }
+        }
+        reference-bandwidth 100g;
+    }
+}

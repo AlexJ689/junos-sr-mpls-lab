@@ -1,0 +1,11 @@
+system {
+    host-name {{ inventory_hostname }};
+    services {
+        ssh {
+            root-login deny;
+        }
+        netconf {
+            ssh;
+        }
+    }
+}
